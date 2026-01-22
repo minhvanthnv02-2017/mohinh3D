@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌍 Hệ Mặt Trời 3D - Khám Phá Vũ Trụ</title>
+    <meta name="description" content="Mô hình 3D tương tác hệ Mặt Trời cho học sinh tiểu học. Học về các hành tinh thú vị!">
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader">
+            <div class="sun-loader"></div>
+            <p>Đang tải Hệ Mặt Trời...</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="app">
+        <!-- Header -->
+        <header id="header">
+            <h1>🌟 Hệ Mặt Trời 3D</h1>
+            <p class="subtitle">Khám phá vũ trụ kỳ diệu!</p>
+        </header>
+
+        <!-- 3D Canvas Container -->
+        <div id="canvas-container"></div>
+
+        <!-- Control Buttons -->
+        <div id="controls">
+            <button id="btn-reset" class="control-btn" title="Đặt lại góc nhìn">
+                <span>🔄</span>
+                <span class="btn-text">Đặt lại</span>
+            </button>
+            <button id="btn-pause" class="control-btn" title="Tạm dừng/Tiếp tục">
+                <span id="pause-icon">⏸️</span>
+                <span class="btn-text">Tạm dừng</span>
+            </button>
+            <button id="btn-speed" class="control-btn" title="Thay đổi tốc độ">
+                <span>🚀</span>
+                <span class="btn-text">Tốc độ: 1x</span>
+            </button>
+            <button id="btn-quiz" class="control-btn quiz-btn" title="Chơi Quiz">
+                <span>🎮</span>
+                <span class="btn-text">Chơi Quiz</span>
+            </button>
+        </div>
+
+        <!-- Planet Info Panel -->
+        <div id="planet-info" class="hidden">
+            <button id="close-info" class="close-btn">✕</button>
+            <div id="planet-header">
+                <span id="planet-emoji"></span>
+                <h2 id="planet-name"></h2>
+            </div>
+            <div id="planet-details">
+                <div class="info-row">
+                    <span class="info-label">📏 Đường kính:</span>
+                    <span id="planet-size" class="info-value"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">📍 Khoảng cách:</span>
+                    <span id="planet-distance" class="info-value"></span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">🌡️ Nhiệt độ:</span>
+                    <span id="planet-temp" class="info-value"></span>
+                </div>
+                <div class="info-row fun-fact">
+                    <span class="info-label">⭐ Điều thú vị:</span>
+                    <p id="planet-fun"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Modal -->
+        <div id="quiz-modal" class="hidden">
+            <div class="quiz-container">
+                <button id="close-quiz" class="close-btn">✕</button>
+                <div id="quiz-header">
+                    <h2>🎮 Quiz Hệ Mặt Trời</h2>
+                    <div id="quiz-progress">
+                        <span id="quiz-current">1</span> / <span id="quiz-total">10</span>
+                    </div>
+                    <div id="quiz-score">Điểm: <span id="score-value">0</span></div>
+                </div>
+                <div id="quiz-content">
+                    <p id="quiz-question"></p>
+                    <div id="quiz-answers"></div>
+                </div>
+                <div id="quiz-feedback" class="hidden">
+                    <span id="feedback-icon"></span>
+                    <p id="feedback-text"></p>
+                </div>
+                <div id="quiz-result" class="hidden">
+                    <h3>🎉 Hoàn thành!</h3>
+                    <p id="final-score"></p>
+                    <p id="score-message"></p>
+                    <button id="restart-quiz" class="control-btn">🔄 Chơi lại</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div id="instructions">
+            <p>🖱️ Kéo để xoay • 🔍 Cuộn để zoom • 👆 Click hành tinh để xem</p>
+        </div>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
